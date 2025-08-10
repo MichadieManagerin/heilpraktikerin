@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EntspannBar – Heilpraktikerin</title>
+  <meta name="description" content="Ganzheitliche Heilpraktikerin: Naturheilkunde, Yoga-inspirierte Entspannung und Workshops für mehr Balance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Logo EntspannBar">
+        <!-- Inline SVG Logo -->
+        <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Meditierende Figur mit Blättern" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="soft">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="0.15" />
+            </filter>
+          </defs>
+          <!-- Person / Herzform -->
+          <circle cx="60" cy="22" r="8.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M40 48
+                   C40 37, 55 37, 60 47
+                   C65 37, 80 37, 80 48
+                   C80 57, 69 63, 60 71
+                   C51 63, 40 57, 40 48 Z" 
+                fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Sitzende Beine (∞-Form) -->
+          <path d="M35 90
+                   C35 80, 55 80, 60 88
+                   C65 80, 85 80, 85 90
+                   C85 100, 70 100, 60 94
+                   C50 100, 35 100, 35 90 Z"
+                fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Blätter links -->
+          <path d="M20 62 C10 60, 10 48, 22 46 C26 54, 24 60, 20 62 Z" fill="currentColor" opacity="0.25"/>
+          <path d="M24 70 C14 68, 14 56, 26 54 C30 62, 28 68, 24 70 Z" fill="currentColor" opacity="0.2"/>
+          <!-- Blätter rechts -->
+          <path d="M100 62 C110 60, 110 48, 98 46 C94 54, 96 60, 100 62 Z" fill="currentColor" opacity="0.25"/>
+          <path d="M96 70 C106 68, 106 56, 94 54 C90 62, 92 68, 96 70 Z" fill="currentColor" opacity="0.2"/>
+        </svg>
+        <span class="wordmark">Entspann<span class="accent">Bar</span></span>
+      </a>
+      <input id="nav-toggle" type="checkbox" aria-label="Menü umschalten">
+      <label class="burger" for="nav-toggle" aria-hidden="true"><span></span><span></span><span></span></label>
+      <nav class="main-nav">
+        <a href="#angebot">Angebot</a>
+        <a href="#methoden">Methoden</a>
+        <a href="#ueber">Über mich</a>
+        <a href="#kontakt" class="cta">Termin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Ganzheitliche Naturheilkunde & Entspannung</h1>
+        <p>Sanfte Heilimpulse, die Körper, Geist und Seele verbinden – individuell, natürlich, achtsam.</p>
+        <a class="btn" href="#kontakt">Jetzt Kennenlerntermin buchen</a>
+      </div>
+    </section>
+
+    <section id="angebot" class="section">
+      <div class="container grid-3">
+        <div class="card">
+          <h3>Klassische Naturheilkunde</h3>
+          <p>Pflanzenkraft und sanfte Reize: Phytotherapie, Ausleitungsverfahren, Mikronährstoffe.</p>
+        </div>
+        <div class="card">
+          <h3>Stress & Schlaf</h3>
+          <p>Regulation des Nervensystems mit Atem, Meditation und naturheilkundlicher Begleitung.</p>
+        </div>
+        <div class="card">
+          <h3>Workshops</h3>
+          <p>Kleine Gruppen für Selbstfürsorge, Kräuterwissen und alltagstaugliche Entspannung.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="methoden" class="section alt">
+      <div class="container two-col">
+        <div>
+          <h2>Methoden</h2>
+          <ul class="checks">
+            <li>Phytotherapie & Teerezepturen</li>
+            <li>Darmsupport & Mikrobiom</li>
+            <li>Ohrakupressur & Schröpfen</li>
+            <li>Atemarbeit & Restorative Entspannung</li>
+          </ul>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 200 120" class="leaf-illustration" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20,100 C40,20 120,10 180,60 C120,70 60,110 20,100 Z" fill="currentColor" opacity="0.08"/>
+            <path d="M40,95 C55,35 115,25 165,60 C120,65 70,95 40,95 Z" fill="none" stroke="currentColor" opacity="0.25" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="ueber" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Über mich</h2>
+          <p>Ich bin Heilpraktikerin aus Leidenschaft. Für mich steht der Mensch mit seiner Geschichte im Mittelpunkt – nicht nur die Diagnose. In meiner Praxis verbinde ich Naturheilkunde mit Ruhe, Berührung und Bildung, damit Selbstheilung wieder Raum bekommt.</p>
+          <p class="small">Heilkundliche Tätigkeit basiert auf Erfahrungswerten; sie ersetzt nicht die ärztliche Diagnostik und Therapie, kann sie aber sinnvoll ergänzen.</p>
+        </div>
+        <div class="badge">
+          <!-- Reuse mini logo -->
+          <svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="60" cy="22" r="8.5" fill="none" stroke="currentColor" stroke-width="5"/>
+            <path d="M40 48 C40 37, 55 37, 60 47 C65 37, 80 37, 80 48 C80 57, 69 63, 60 71 C51 63, 40 57, 40 48 Z"
+                  fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 90 C35 80, 55 80, 60 88 C65 80, 85 80, 85 90 C85 100, 70 100, 60 94 C50 100, 35 100, 35 90 Z"
+                  fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Entspann<span class="accent">Bar</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="section alt">
+      <div class="container contact">
+        <h2>Kontakt & Termin</h2>
+        <p>Schreib mir für ein unverbindliches Erstgespräch.</p>
+        <form action="https://formspree.io/f/your-id" method="POST">
+          <div class="form-grid">
+            <input type="text" name="name" placeholder="Name*" required>
+            <input type="email" name="email" placeholder="E‑Mail*" required>
+            <input type="tel" name="phone" placeholder="Telefon">
+            <input type="text" name="subject" placeholder="Betreff">
+            <textarea name="message" rows="5" placeholder="Nachricht*" required></textarea>
+          </div>
+          <button class="btn" type="submit">Nachricht senden</button>
+          <p class="small">Mit dem Senden stimmen Sie der Verarbeitung Ihrer Angaben zur Beantwortung der Anfrage zu.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="y"></span> EntspannBar · Heilpraktikerin ·
+        <a href="#kontakt">Kontakt</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const navToggle = document.getElementById('nav-toggle');
+    const nav = document.querySelector('.main-nav');
+    navToggle.addEventListener('change', () => {
+      nav.classList.toggle('open', navToggle.checked);
+    });
+  </script>
+</body>
+</html>
