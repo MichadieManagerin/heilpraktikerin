@@ -1,15 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EntspannBar – Heilpraktikerin</title>
-  <meta name="description" content="Ganzheitliche Heilpraktikerin: Naturheilkunde, Yoga-inspirierte Entspannung und Workshops für mehr Balance.">
+  <meta name="description" content="Ganzheitliche Heilpraktikerin: Sanfte & kräftigende energetische Heilimpulse, Naturheilkunde, Entspannung, Workshops und faire Preise.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+
+  <!-- Inline Styles: fröhlicher, farbenfroher Look mit starken Grüntönen -->
+  <style>
+    :root{
+      /* Grüne Familie */
+      --green-900:#0f3b24;
+      --green-800:#164d2f;
+      --green-700:#1b5e20;
+      --green-600:#2e7d32; /* Brand */
+      --green-400:#66bb6a;
+      --green-200:#c8e6c9;
+      --green-100:#e8f5e9;
+      --mint:#d7f5e6;
+      /* bunte, freundliche Akzente */
+      --sun:#ffd54f;   /* warmes Gelb */
+      --peach:#ffb3a7; /* zartes Korall */
+      --sky:#b3e5fc;   /* helles Blau */
+
+      --bg:#f9fdf9;
+      --text:#0e2d1c;
+      --muted:#3f5a4b;
+      --card:#ffffff;
+      --radius:18px;
+      --shadow:0 14px 40px rgba(16, 63, 40, .12);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    h1,h2,h3{font-family:"Playfair Display", Georgia, serif;color:var(--green-800);margin:0 0 .5rem}
+    h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
+    h2{font-size:clamp(1.6rem,3.3vw,2.2rem)}
+    h3{font-size:1.28rem}
+    p{margin:.25rem 0 1rem}
+    .small{font-size:.9rem;color:var(--muted)}
+
+    /* Layout */
+    .container{width:min(1120px,92%);margin-inline:auto}
+    .section{padding:70px 0}
+    .section.alt{background:linear-gradient(180deg, var(--green-100), #fff)}
+
+    /* Header / Nav */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(27,94,32,.12)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px;color:var(--green-700);text-decoration:none;font-weight:700}
+    .wordmark{font-size:1.25rem}
+    .accent{color:var(--green-600)}
+    .logo{width:42px;height:42px;color:var(--green-600)}
+    .main-nav{display:flex;gap:18px;align-items:center}
+    .main-nav a{color:var(--text);text-decoration:none;font-weight:700;padding:8px 12px;border-radius:12px}
+    .main-nav a:hover{background:var(--green-200)}
+    .main-nav .cta{background:var(--green-600);color:#fff}
+    .main-nav .cta:hover{background:var(--green-700)}
+    .burger{display:none;cursor:pointer}
+    .burger span{display:block;width:24px;height:2px;background:var(--green-800);margin:5px 0;border-radius:2px}
+    #nav-toggle{display:none}
+    @media (max-width:840px){
+      .burger{display:block}
+      .main-nav{position:absolute;inset:60px 0 auto 0;background:var(--card);padding:12px;border-bottom:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow);display:none}
+      .main-nav.open{display:flex;flex-direction:column;gap:8px}
+    }
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-1;/* bunte, weiche Blobs */
+      background:
+        radial-gradient(800px 400px at 15% -10%, rgba(255,213,79,.35), transparent),
+        radial-gradient(900px 500px at 90% 10%, rgba(179,229,252,.45), transparent),
+        radial-gradient(1200px 600px at 50% -30%, rgba(102,187,106,.35), transparent),
+        linear-gradient(180deg, #fff, var(--mint));}
+    .hero-inner{display:grid;place-items:center;text-align:center;padding:90px 0 80px}
+    .hero p{max-width:65ch;margin-inline:auto;color:#134a2c}
+    .btn{display:inline-block;background:var(--green-600);color:white;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 22px rgba(46,125,50,.30)}
+    .btn:hover{background:var(--green-700)}
+
+    /* Decorative badges in hero */
+    .hero-badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:var(--shadow)}
+    .pill svg{width:18px;height:18px;color:var(--green-600)}
+
+    /* Cards & grids */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:980px){.grid-3{grid-template-columns:1fr}}
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(27,94,32,.12)}
+    .card h3{display:flex;align-items:center;gap:10px}
+    .card svg{width:22px;height:22px;color:var(--green-600)}
+
+    /* Two columns */
+    .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    @media (max-width:980px){.two-col{grid-template-columns:1fr}}
+
+    /* Checks */
+    .checks{list-style:none;padding:0;margin:0}
+    .checks li{display:flex;gap:10px;align-items:flex-start;margin:.45rem 0;padding:.4rem .55rem;border-radius:12px}
+    .checks li svg{flex:0 0 20px;color:var(--green-600)}
+    .checks li:hover{background:var(--green-200)}
+
+    /* Mantra */
+    .mantra{background:linear-gradient(135deg, var(--green-100), var(--sky));border:1px solid rgba(27,94,32,.15);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    .mantra p{font-size:1.15rem;margin:0}
+
+    /* Preise */
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:1100px){.price-grid{grid-template-columns:1fr}}
+    .price{background:linear-gradient(180deg,#fff, var(--green-100));padding:22px;border-radius:18px;border:1px solid rgba(27,94,32,.15);box-shadow:var(--shadow)}
+    .price h3{margin-bottom:.5rem}
+    .price .amount{font-size:1.9rem;font-weight:800;color:var(--green-700)}
+    .price .hint{color:var(--muted)}
+
+    /* Kontakt */
+    .contact .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .contact input,.contact textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(27,94,32,.25);background:white;color:var(--text)}
+    .contact textarea{grid-column:1/-1}
+    @media (max-width:700px){.contact .form-grid{grid-template-columns:1fr}}
+
+    /* Footer */
+    .site-footer{padding:28px 0;border-top:1px solid rgba(27,94,32,.12);background:linear-gradient(180deg,#fff,var(--green-100))}
+    .site-footer a{color:var(--green-700)}
+
+    /* Utility icons */
+    .icon{width:20px;height:20px;color:var(--green-600)}
+
+    /* Decorative divider */
+    .divider{height:64px;background:
+      radial-gradient(1000px 420px at 10% -10%, rgba(255,179,167,.35), transparent),
+      radial-gradient(900px 360px at 90% 120%, rgba(179,229,252,.35), transparent),
+      radial-gradient(1200px 600px at 30% 100%, rgba(102,187,106,.22), transparent)}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,30 +142,11 @@
       <a class="brand" href="#top" aria-label="Logo EntspannBar">
         <!-- Inline SVG Logo -->
         <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Meditierende Figur mit Blättern" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="soft">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="0.15" />
-            </filter>
-          </defs>
-          <!-- Person / Herzform -->
           <circle cx="60" cy="22" r="8.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-          <path d="M40 48
-                   C40 37, 55 37, 60 47
-                   C65 37, 80 37, 80 48
-                   C80 57, 69 63, 60 71
-                   C51 63, 40 57, 40 48 Z" 
-                fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Sitzende Beine (∞-Form) -->
-          <path d="M35 90
-                   C35 80, 55 80, 60 88
-                   C65 80, 85 80, 85 90
-                   C85 100, 70 100, 60 94
-                   C50 100, 35 100, 35 90 Z"
-                fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Blätter links -->
+          <path d="M40 48 C40 37, 55 37, 60 47 C65 37, 80 37, 80 48 C80 57, 69 63, 60 71 C51 63, 40 57, 40 48 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35 90 C35 80, 55 80, 60 88 C65 80, 85 80, 85 90 C85 100, 70 100, 60 94 C50 100, 35 100, 35 90 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M20 62 C10 60, 10 48, 22 46 C26 54, 24 60, 20 62 Z" fill="currentColor" opacity="0.25"/>
           <path d="M24 70 C14 68, 14 56, 26 54 C30 62, 28 68, 24 70 Z" fill="currentColor" opacity="0.2"/>
-          <!-- Blätter rechts -->
           <path d="M100 62 C110 60, 110 48, 98 46 C94 54, 96 60, 100 62 Z" fill="currentColor" opacity="0.25"/>
           <path d="M96 70 C106 68, 106 56, 94 54 C90 62, 92 68, 96 70 Z" fill="currentColor" opacity="0.2"/>
         </svg>
@@ -51,6 +157,9 @@
       <nav class="main-nav">
         <a href="#angebot">Angebot</a>
         <a href="#methoden">Methoden</a>
+        <a href="#kraeftigend">Kräftigende Impulse</a>
+        <a href="#preise">Preise</a>
+        <a href="#mantra">Studiomantra</a>
         <a href="#ueber">Über mich</a>
         <a href="#kontakt" class="cta">Termin</a>
       </nav>
@@ -60,49 +169,164 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner">
-        <h1>Ganzheitliche Naturheilkunde & Entspannung</h1>
-        <p>Sanfte Heilimpulse, die Körper, Geist und Seele verbinden – individuell, natürlich, achtsam.</p>
-        <a class="btn" href="#kontakt">Jetzt Kennenlerntermin buchen</a>
+        <h1>Sanfte & kräftigende Heilimpulse – natürlich wirksam</h1>
+        <p>Ich begleite dich mit Naturheilkunde, Atem und Berührung – von feinen, regulierenden Impulsen bis zu aktivierenden energetischen Methoden, die Durchblutung, Stoffwechsel und Muskelkraft fördern.</p>
+        <div class="hero-badges">
+          <span class="pill" title="Naturheilkunde">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 5 4 7 9 8-2 6-6 9-9 12-3-3-7-6-9-12 5-1 8-3 9-8Z"/></svg>
+            Naturheilkunde
+          </span>
+          <span class="pill" title="Energiearbeit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 3 14h7l-1 8 11-12h-7l1-8Z"/></svg>
+            Energiearbeit
+          </span>
+          <span class="pill" title="Achtsamkeit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3Zm0 4a5 5 0 1 1-5 5 5 5 0 0 1 5-5Z"/></svg>
+            Achtsamkeit
+          </span>
+        </div>
+        <p><a class="btn" href="#kontakt">Jetzt Kennenlerntermin buchen</a></p>
       </div>
     </section>
 
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- Angebot -->
     <section id="angebot" class="section">
       <div class="container grid-3">
         <div class="card">
-          <h3>Klassische Naturheilkunde</h3>
-          <p>Pflanzenkraft und sanfte Reize: Phytotherapie, Ausleitungsverfahren, Mikronährstoffe.</p>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10h16a2 2 0 0 1-2 2H7a4 4 0 0 1-4-4V7h11l2-2h3l-3 3H3v2zM4 14h16v1a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6v-1z"/></svg>
+            Klassische Naturheilkunde
+          </h3>
+          <p>Pflanzenkraft & sanfte Reize: Phytotherapie, Ausleitungsverfahren, Mikronährstoffe.</p>
         </div>
         <div class="card">
-          <h3>Stress & Schlaf</h3>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c1.8 2.8 2.7 4.9 2.7 7s-.9 4.2-2.7 7c-1.8-2.8-2.7-4.9-2.7-7s.9-4.2 2.7-7Zm-7 8c2.8.3 4.8 1.1 6 2.3-2.7.7-5.1.6-7.2-.1 0-1.1.4-1.8 1.2-2.2Zm14 0c.8.4 1.2 1.1 1.2 2.2-2.1.7-4.5.8-7.2.1 1.2-1.2 3.2-2 6-2.3Z"/></svg>
+            Stress & Schlaf
+          </h3>
           <p>Regulation des Nervensystems mit Atem, Meditation und naturheilkundlicher Begleitung.</p>
         </div>
         <div class="card">
-          <h3>Workshops</h3>
+          <h3>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v6l6 3-6 3v6l-6-3 6-3-6-3 6-3-6-3 6-3Z"/></svg>
+            Workshops
+          </h3>
           <p>Kleine Gruppen für Selbstfürsorge, Kräuterwissen und alltagstaugliche Entspannung.</p>
         </div>
       </div>
     </section>
 
+    <!-- Methoden + Mantra -->
     <section id="methoden" class="section alt">
       <div class="container two-col">
         <div>
           <h2>Methoden</h2>
           <ul class="checks">
-            <li>Phytotherapie & Teerezepturen</li>
-            <li>Darmsupport & Mikrobiom</li>
-            <li>Ohrakupressur & Schröpfen</li>
-            <li>Atemarbeit & Restorative Entspannung</li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>
+              Phytotherapie & Teerezepturen
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>
+              Darmsupport & Mikrobiom
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>
+              Ohrakupressur & Schröpfen
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z"/></svg>
+              Atemarbeit & Restorative Entspannung
+            </li>
           </ul>
         </div>
-        <div class="feature">
-          <svg viewBox="0 0 200 120" class="leaf-illustration" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M20,100 C40,20 120,10 180,60 C120,70 60,110 20,100 Z" fill="currentColor" opacity="0.08"/>
-            <path d="M40,95 C55,35 115,25 165,60 C120,65 70,95 40,95 Z" fill="none" stroke="currentColor" opacity="0.25" stroke-width="2"/>
-          </svg>
+        <div class="mantra" id="mantra" aria-label="Studiomantra">
+          <h3>Studiomantra</h3>
+          <p><em>Ich atme ein – ich lächle. Ich atme aus – ich komme an. Mein Körper ist kraftvoll, mein Geist ist ruhig. Ich vertraue dem Prozess.</em></p>
+          <p class="small">Du hörst das Mantra zu Beginn und am Ende jeder Sitzung – als Anker für Präsenz und Zuversicht.</p>
         </div>
       </div>
     </section>
 
+    <!-- Kräftigende Impulse -->
+    <section id="kraeftigend" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Kräftigende energetische Impulse</h2>
+          <p>Wenn Stabilität, Wärme und Aktivierung gefragt sind, setze ich gezielte, kräftigende Impulse: Sie fördern <strong>Durchblutung</strong>, unterstützen den <strong>Stoffwechsel</strong> und können die <strong>Muskelkraft</strong> lebendig ansprechen – immer angepasst an dein Tagesbefinden.</p>
+          <ul class="checks">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 3 14h7l-1 8 11-12h-7l1-8Z"/></svg>
+              Aktivierende Griffe & Klopftechniken
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10-4a4 4 0 1 0 4 4 4 4 0 0 0-4-4Z"/></svg>
+              Wärme & Schröpfanwendungen
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 5v4h4v2h-4v4h-2v-4H7v-2h4V7h2Z"/></svg>
+              Atemstöße & kurze Halteübungen
+            </li>
+          </ul>
+          <p class="small">Hinweis: Heilkundliche Tätigkeit beruht u. a. auf Erfahrungswissen und ersetzt nicht die ärztliche Diagnostik und Therapie, kann diese jedoch sinnvoll ergänzen.</p>
+        </div>
+        <div>
+          <div class="card" aria-label="heilpraktische Symbole">
+            <h3>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-4 5-6 6-10 7 2 6 6 9 10 13 4-4 8-7 10-13-4-1-6-2-10-7Z"/></svg>
+              Heilpraktische Symbole
+            </h3>
+            <p>In der Gestaltung tauchen vertraute Symbole auf – <strong>Blätter</strong> für Natur, <strong>Mörser</strong> für Phytotherapie, <strong>Lotus</strong> für Achtsamkeit und ein <strong>Blitz</strong> für aktivierende Energie.</p>
+            <svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:auto">
+              <g fill="none" stroke="var(--green-600)" stroke-width="3">
+                <path d="M30 90 C10 70, 10 40, 35 35 C40 50, 35 75, 30 90 Z" fill="var(--green-200)"/>
+                <path d="M110 70 l20 -20 h15 l-15 15 h25 l-50 45 8 -31 h-23z" fill="var(--sun)" stroke="none"/>
+                <circle cx="190" cy="55" r="18" fill="var(--sky)" stroke="none"/>
+                <path d="M260 40 h50 l-4 10 H264 a8 8 0 0 0-8 8v8a20 20 0 0 0 20 20h20a20 20 0 0 0 20-20v-6"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preise -->
+    <section id="preise" class="section alt">
+      <div class="container">
+        <h2>Preise</h2>
+        <p class="small">Transparent & fair. Abrechnung als Selbstzahler:in; ggf. Erstattung durch private Kassen/Beihilfe je nach Tarif.</p>
+        <div class="price-grid">
+          <div class="price">
+            <h3>Ersttermin</h3>
+            <p class="amount">95 €</p>
+            <p>90 Minuten – Anamnese, erster Behandlungsimpuls, persönlicher Leitfaden.</p>
+            <p class="hint">inkl. Kurzprotokoll für zu Hause</p>
+          </div>
+          <div class="price">
+            <h3>Folgetermin</h3>
+            <p class="amount">70 €</p>
+            <p>60 Minuten – Feintuning sanfter & kräftigender Impulse, Übungsanleitung.</p>
+            <p class="hint">5er‑Karte: 320 €</p>
+          </div>
+          <div class="price">
+            <h3>Schröpfen / Ohrakupressur</h3>
+            <p class="amount">35 €</p>
+            <p>30 Minuten – regional durchblutungsfördernde Reize oder regulierende Punkte.</p>
+            <p class="hint">Als Ergänzung buchbar</p>
+          </div>
+          <div class="price">
+            <h3>Entspannungs‑Workshop</h3>
+            <p class="amount">ab 25 €</p>
+            <p>60–90 Minuten in Kleingruppe – Atem, Selbstfürsorge & Kräuterwissen.</p>
+            <p class="hint">pro Person, je nach Thema</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Über mich -->
     <section id="ueber" class="section">
       <div class="container two-col">
         <div>
@@ -114,16 +338,15 @@
           <!-- Reuse mini logo -->
           <svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="60" cy="22" r="8.5" fill="none" stroke="currentColor" stroke-width="5"/>
-            <path d="M40 48 C40 37, 55 37, 60 47 C65 37, 80 37, 80 48 C80 57, 69 63, 60 71 C51 63, 40 57, 40 48 Z"
-                  fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M35 90 C35 80, 55 80, 60 88 C65 80, 85 80, 85 90 C85 100, 70 100, 60 94 C50 100, 35 100, 35 90 Z"
-                  fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 48 C40 37, 55 37, 60 47 C65 37, 80 37, 80 48 C80 57, 69 63, 60 71 C51 63, 40 57, 40 48 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 90 C35 80, 55 80, 60 88 C65 80, 85 80, 85 90 C85 100, 70 100, 60 94 C50 100, 35 100, 35 90 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span>Entspann<span class="accent">Bar</span></span>
         </div>
       </div>
     </section>
 
+    <!-- Kontakt -->
     <section id="kontakt" class="section alt">
       <div class="container contact">
         <h2>Kontakt & Termin</h2>
@@ -145,8 +368,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <small>© <span id="y"></span> EntspannBar · Heilpraktikerin ·
-        <a href="#kontakt">Kontakt</a></small>
+      <small>© <span id="y"></span> EntspannBar · Heilpraktikerin · <a href="#kontakt">Kontakt</a></small>
     </div>
   </footer>
 
@@ -154,9 +376,7 @@
     document.getElementById('y').textContent = new Date().getFullYear();
     const navToggle = document.getElementById('nav-toggle');
     const nav = document.querySelector('.main-nav');
-    navToggle.addEventListener('change', () => {
-      nav.classList.toggle('open', navToggle.checked);
-    });
+    navToggle.addEventListener('change', () => nav.classList.toggle('open', navToggle.checked));
   </script>
 </body>
 </html>
